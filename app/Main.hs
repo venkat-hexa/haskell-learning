@@ -1,12 +1,26 @@
 module Main where
-
-    double :: Int -> Int
-    double x = x * 2
-
-    greet :: String -> String
-    greet name = "Hello, " ++ name ++ "!"
-
+    import DataObject
+    
     main :: IO ()
     main = do
-        print(double 5)
-        putStrLn(greet "Alice")
+        let alice = Person{
+            personName = "Alice",
+            personEmail = "alice@gmail.com",
+            personAge = 25
+        }
+
+        print alice
+        putStrLn (personName alice)
+        print (personAge alice)
+        let olderAlice = birthday alice
+        print (personAge olderAlice)
+
+        let venkat = Person{
+            personName = "Venkat",
+            personEmail = "venkat@gmail.com",
+            personAge = 30
+        }
+
+        putStrLn (greetPerson venkat)
+
+      
